@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Station</title>
+<style>
+* { box-sizing: border-box }
+body { margin:0; background:#f2eddc; color:#142e2a; font: 20px/1.5 system-ui,sans-serif }
+main { width:min(90%,1160px); margin:auto }
+header { padding-block:12vh 4vh }
+h1 { font:700 clamp(3rem,9vw,8rem)/.92 Georgia,serif; margin:.1em 0 .2em }
+h2 { font:700 clamp(2rem,4vw,3.8rem)/1.05 Georgia,serif }
+p { max-width:35ch }
+.story { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:5vw }
+figure { margin:0; position:sticky; top:6vh; align-self:start }
+svg { display:block; width:100%; height:auto }
+article { min-height:68vh; display:grid; align-content:center; border-top:1px solid #718379 }
+footer { border-top:1px solid #718379; padding-block:4vh 12vh }
+a { color:#173b34; text-underline-offset:.2em }
+a:focus-visible { outline:3px solid #173b34; outline-offset:5px }
+@supports (animation-timeline: view()) {
+  @media (min-width:701px) and (prefers-reduced-motion:no-preference) {
+    .story { view-timeline-name:--passage }
+    .marker { animation: rise linear both; animation-timeline:--passage; animation-range: entry 55% exit 40% }
+    @keyframes rise { from { transform:translateY(160px) } to { transform:translateY(0) } }
+  }
+}
+@media (max-width:700px) {
+  .story { display:block }
+  figure { position:static }
+  article { min-height:auto; padding-block:2rem }
+}
+</style>
+<main>
+<header><small>Garden weather notebook</small><h1>Field Station</h1><p>Follow a reading from the hilltop sensor to the garden notebook.</p></header>
+<div class="story">
+<figure>
+<svg viewBox="0 0 600 510" role="img" aria-label="A hilltop weather station and its vertical signal track">
+<rect width="600" height="510" rx="25" fill="#173c39"/>
+<circle cx="445" cy="116" r="56" fill="#ecc469"/>
+<path d="M0 400 Q177 207 339 371 T600 348 V485 Q600 510 575 510 H25 Q0 510 0 485Z" fill="#638b73"/>
+<path d="M0 442 Q228 342 600 439 V485 Q600 510 575 510 H25 Q0 510 0 485Z" fill="#87aa87"/>
+<path d="M271 411V197M221 220H319M245 197L271 165 296 197Z" fill="none" stroke="#f2eddc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M365 200V390" stroke="#f2eddc" stroke-width="3" stroke-dasharray="5 9"/>
+<circle class="marker" cx="365" cy="211" r="12" fill="#ecc469"/>
+</svg>
+</figure>
+<div>
+<article><h2>Find the station</h2><p>Take the upper path. The wide crossbar marks the station above the garden beds.</p></article>
+<article><h2>Record the sky</h2><p>Write down what you see above the station. Leave a separate line for cloud cover.</p></article>
+<article><h2>Add the time</h2><p>Put the local time beside the reading. The next volunteer needs both to read the notebook.</p><a href="#checklist">Open the observation checklist</a></article>
+</div>
+</div>
+<footer id="checklist"><h2>Observation checklist</h2><ul><li>Station name</li><li>Cloud cover</li><li>Reading and local time</li></ul></footer>
+</main>
+</html>

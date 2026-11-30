@@ -1,0 +1,11 @@
+{
+  "title": "Field Station",
+  "purpose": "Explain how garden volunteers get a weather reading into the field notebook.",
+  "action": "Open the observation checklist.",
+  "beats": [
+    { "reader": "Recognize the station on a hill.", "motion": "Reveal its signal track from the bottom of the scene." },
+    { "reader": "See that cloud cover is tracked separately.", "motion": "Advance the marker along the track." },
+    { "reader": "Connect a reading to a time in the notebook.", "motion": "Settle the marker and release the sticky artwork." }
+  ],
+  "static": "Stack the three passages below a single illustration. Keep the checklist link at the end."
+}

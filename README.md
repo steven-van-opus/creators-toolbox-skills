@@ -42,6 +42,14 @@ These are not copies of other people's skills. Each one covers a problem we saw 
 | [og-image-design-system](./og-image-design-system) | Builds a reusable 1200 × 630 link-preview card from your brand kit. |
 | [launch-video-storyboard](./launch-video-storyboard) | Turns available product footage into a timed shot list, captions, and capture notes. |
 
+| [claude-project-read-guards](./claude-project-read-guards) | Review a Claude Code settings file and propose read-deny rules for the project paths you name. |
+| [reference-style-card](./reference-style-card) | Turn a permitted reference image into a style card with roles, spacing and a contrast-checked preview. |
+| [scroll-scene-brief](./scroll-scene-brief) | Write an implementation brief for a scroll-led page with one change per scene and a readable static fallback. |
+| [procedural-motion-clips](./procedural-motion-clips) | A Creators Toolbox skill for making short canvas explainers from a timed beat list, with a seekable preview and optional MP4 export. |
+| [isometric-resource-tiles](./isometric-resource-tiles) | A Creators Toolbox skill for drawing a matching SVG collection from the titles and descriptions of skills, templates and other resources. |
+| [launch-demo-reel](./launch-demo-reel) | A Creators Toolbox skill for planning and producing a short product demo around a visible action and its result. |
+| [ui-release-passes](./ui-release-passes) | A Creators Toolbox skill with linked checks for releasing a new interface, checking a regression, or testing a touch layout. |
+
 ## Install
 
 From the repo root, after you clone it:
@@ -68,6 +76,13 @@ npx skills add steven-van-opus/creators-toolbox-skills --skill threejs-ride-part
 npx skills add steven-van-opus/creators-toolbox-skills --skill social-post-design-brief
 npx skills add steven-van-opus/creators-toolbox-skills --skill og-image-design-system
 npx skills add steven-van-opus/creators-toolbox-skills --skill launch-video-storyboard
+npx skills add steven-van-opus/creators-toolbox-skills --skill claude-project-read-guards
+npx skills add steven-van-opus/creators-toolbox-skills --skill reference-style-card
+npx skills add steven-van-opus/creators-toolbox-skills --skill scroll-scene-brief
+npx skills add steven-van-opus/creators-toolbox-skills --skill procedural-motion-clips
+npx skills add steven-van-opus/creators-toolbox-skills --skill isometric-resource-tiles
+npx skills add steven-van-opus/creators-toolbox-skills --skill launch-demo-reel
+npx skills add steven-van-opus/creators-toolbox-skills --skill ui-release-passes
 ```
 
 Or copy a skill folder into your project's `.agents/skills/` or `.claude/skills/` directory.

@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Read(./docs/**)"],
+    "deny": ["Read(./.env.local)", "Edit(./generated/**)"]
+  }
+}

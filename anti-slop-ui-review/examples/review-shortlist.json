@@ -1,0 +1,10 @@
+{
+  "task": "Help makers send an application without losing their draft.",
+  "surface": "Application form",
+  "evidence": ["Phone capture", "Validated error and retry states"],
+  "candidates": [
+    { "stage": "direction", "skill": "Taste Skill", "job": "Choose a type hierarchy for long answers." },
+    { "stage": "review", "skill": "Vercel Web Design Guidelines", "job": "Check focus moves to the error summary and back to the field." },
+    { "stage": "motion", "skill": "Emil Design Engineering", "job": "Review pending and success feedback." }
+  ]
+}

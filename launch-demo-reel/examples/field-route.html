@@ -1,0 +1,108 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Route launch demo</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;background:#131836;color:#f2f0ff;font:16px system-ui,sans-serif}
+  main {width:min(100%,1320px);margin:auto;padding:22px}
+  canvas {display:block;width:100%;height:auto;border-radius:14px}
+  div {display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding-top:16px}
+  button {background:#292e59;border:1px solid #8e96d1;border-radius:8px;color:inherit;padding:7px 14px;font:inherit}
+  input {flex:1;min-width:150px}
+  output {min-width:5ch}
+</style>
+<main>
+  <canvas width="1600" height="900" role="img" aria-label="Field Route product demo connects a garden and a lookout in a walking itinerary"></canvas>
+  <div>
+    <button id="play">Play</button>
+    <input id="seek" type="range" min="0" max="10" step="0.01" value="0" aria-label="Playhead">
+    <output id="time">0.00 s</output>
+  </div>
+</main>
+<script src="../reel.js"></script>
+<script>
+  const ctx=document.querySelector("canvas").getContext("2d");
+  const slider=document.querySelector("#seek");
+  const button=document.querySelector("#play");
+  let playing=false;
+  let request=0;
+  let seconds=0;
+  const ui = {paper:"#edecff", ink:"#191b4a", purple:"#774ee9", lime:"#b2e191", blue:"#283468"};
+  function text(value,x,y,size,color=ui.ink,bold=false) {
+    ctx.fillStyle=color;
+    ctx.font=(bold?"700 ":"500 ")+size+"px system-ui,sans-serif";
+    ctx.fillText(value,x,y);
+  }
+  function rect(x,y,w,h,r,color) {
+    ctx.fillStyle=color;
+    ctx.beginPath(); ctx.roundRect(x,y,w,h,r); ctx.fill();
+  }
+  function dot(x,y,r,color) {
+    ctx.fillStyle=color;
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+  function draw(at) {
+    const scene=reel.scenes.find(item=>at<item.end)||reel.scenes.at(-1);
+    const active=at>=scene.cue;
+    const index=reel.scenes.indexOf(scene);
+    rect(0,0,1600,900,0,"#171c40");
+    rect(77,88,1446,705,28,ui.paper);
+    text("FIELD ROUTE",126,171,24,ui.purple,true);
+    text(scene.title,126,350,58,ui.ink,true);
+    text(["Select two places on your map.","Use the selected stops to calculate a walk.","See the distance and expected walk time."][index],126,413,25);
+    if (active) {
+      rect(126,472,392,75,13,ui.lime);
+      text(scene.proof,152,520,31,ui.ink,true);
+    }
+    rect(825,153,623,568,20,ui.blue);
+    ctx.strokeStyle="#7482b2";
+    ctx.lineWidth=3;
+    for (let i=0;i<7;i++) {
+      ctx.beginPath();
+      ctx.moveTo(856,238+i*65);
+      ctx.bezierCurveTo(1080,190+i*65,1190,288+i*65,1416,229+i*65);
+      ctx.stroke();
+    }
+    const ready=(index===1 && active)||index===2;
+    if (ready) {
+      const progress=Math.min(1,Math.max(0,(at-reel.scenes[1].cue)/0.60));
+      ctx.strokeStyle=ui.lime;
+      ctx.lineWidth=8;
+      ctx.setLineDash([350*progress,370]);
+      ctx.beginPath();ctx.moveTo(1013,523);
+      ctx.bezierCurveTo(1077,447,1153,470,1264,333);ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    dot(1013,523,12,index>0||active?ui.lime:ui.paper);
+    dot(1264,333,12,index>0||active?ui.lime:ui.paper);
+    text("Garden",912,575,22,ui.paper,true);
+    text("Lookout",1287,326,22,ui.paper,true);
+    text("CREATORS TOOLBOX  /  LAUNCH DEMO REEL",77,852,22,ui.paper,true);
+    rect(1183,830,340,5,2,"#6578b3");
+    rect(1183,830,340*at/reel.duration,5,2,ui.lime);
+  }
+  function renderClipFrame(at) {
+    seconds = at;
+    slider.value = String(at);
+    document.querySelector("#time").value = at.toFixed(2)+" s";
+    draw(at);
+  }
+  function stop() { playing=false; cancelAnimationFrame(request); button.textContent="Play"; }
+  button.addEventListener("click",()=>{
+    if (playing) return stop();
+    if (seconds>=reel.duration) renderClipFrame(0);
+    const base=performance.now()-seconds*1000;
+    playing=true;
+    button.textContent="Pause";
+    function animate(now) {
+      renderClipFrame(Math.min((now-base)/1000,reel.duration));
+      if (seconds===reel.duration) return stop();
+      request=requestAnimationFrame(animate);
+    }
+    request=requestAnimationFrame(animate);
+  });
+  slider.addEventListener("input",()=>{stop();renderClipFrame(Number(slider.value));});
+  window.renderClipFrame=renderClipFrame;
+  renderClipFrame(0);
+</script>

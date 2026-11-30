@@ -1,0 +1,8 @@
+[
+  {"id":"open-queue","track":"new","width":1024,"action":"Open the unfiltered workspace.","expect":"Three reports appear with their individual status labels."},
+  {"id":"long-report","track":"regression","width":375,"action":"Read the second report title.","expect":"The full name wraps without covering the status or causing horizontal scrolling."},
+  {"id":"keyboard-close","track":"regression","width":1024,"action":"Use Tab to reach Filter reports, open it, then press Escape.","expect":"The previous filters persist and focus returns to Filter reports."},
+  {"id":"touch-filter","track":"touch","width":390,"action":"Open filters and apply Scheduled.","expect":"One report remains visible and its status is readable at the narrow width."},
+  {"id":"empty-result","track":"new","width":1024,"action":"Search for lighthouse and apply filters.","expect":"The results announce that no reports match."},
+  {"id":"cancel-edit","track":"touch","width":390,"action":"Enter a different query and tap Cancel.","expect":"The earlier applied query still controls the result list."}
+]

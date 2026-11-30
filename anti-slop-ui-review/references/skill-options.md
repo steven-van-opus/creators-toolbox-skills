@@ -33,3 +33,13 @@ These are role-based recommendations, not head-to-head performance results. Rech
 | Many screen types need a starting vocabulary | UI UX Pro Max + Impeccable | Use the catalog for relevant options and critique the selected system. Confirm it with real content before extending it. |
 
 When two tools disagree, preserve the product's established tokens, truthful content, and accessible behavior. Record the selected direction in the project rather than stacking contradictory instructions.
+
+## Try a shortlist on one screen
+
+Start with the job the output needs to do. Use the application-form fixture as a starting point and give each candidate one verifiable assignment. If a project needs a diagram or a slide deck, call that out as a separate deliverable with its own content and review criteria. A chart should make its question and units clear. A slide should survive the actual display size and be legible when exported.
+
+```sh
+node scripts/shortlist.mjs examples/review-shortlist.json
+```
+
+Two more collections informed this example: [Benjamin Stanly's design-skill roundup](https://x.com/BenjaminUIX/status/2127296828081357196) and [Samuel Bush's UI-skill roundup](https://x.com/samuelbushii/status/2127043319444177382). The example chooses by the work at hand so it remains usable when rankings change.

@@ -1,0 +1,149 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seed Packet | Procedural Motion Clips</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#14221f; color:#eff5ce; font:16px system-ui,sans-serif }
+  main { width:min(100%,1280px); margin:auto; padding:24px }
+  canvas { display:block; width:100%; height:auto; border:1px solid #64715b; border-radius:12px }
+  .controls { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin-top:16px }
+  button,select { font:inherit; color:inherit; background:#253830; border:1px solid #849475; border-radius:8px; padding:7px 12px }
+  input[type=range] { flex:1; min-width:100px }
+</style>
+<main>
+  <canvas width="1600" height="900" role="img" aria-label="A garden seed travels from a dry packet to a new shoot"></canvas>
+  <div class="controls">
+    <button id="play">Play</button>
+    <label>Palette <select id="palette"><option>Garden</option><option>Blueprint</option></select></label>
+    <input id="seek" type="range" aria-label="Playhead" min="0" max="9" step="0.01" value="0">
+    <output id="time" aria-live="off">0.00 s</output>
+    <button id="save">Save frame</button>
+  </div>
+</main>
+<script>
+  const canvas = document.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  const play = document.querySelector("#play");
+  const seek = document.querySelector("#seek");
+  const palette = document.querySelector("#palette");
+  const time = document.querySelector("#time");
+  const palettes = {
+    Garden:{ground:"#182b26",paper:"#e5edbe",ink:"#1c3d33",accent:"#eeaa63",trail:"#799571"},
+    Blueprint:{ground:"#1f2552",paper:"#d5ecff",ink:"#253b70",accent:"#f7ce91",trail:"#82a7d0"},
+  };
+  const chapters = [
+    { title:"A seed in reserve", copy:"A dry seed can wait for the right conditions.", x:965, y:570 },
+    { title:"Water starts it", copy:"Moisture reactivates the seed. A root grows first.", x:1080, y:545 },
+    { title:"Then comes the shoot", copy:"The shoot reaches up as the root anchors it.", x:1190, y:600 },
+  ];
+  const clamp = t => Math.max(0,Math.min(1,t));
+  const ease = t => { const n=clamp(t); return n*n*(3-2*n); };
+  let seconds = 0;
+  let requestedFrame = 0;
+  let playing = false;
+  function label(value,x,y,size,color,weight="600") {
+    ctx.fillStyle=color;
+    ctx.font=weight+" "+size+"px system-ui,sans-serif";
+    ctx.fillText(value,x,y);
+  }
+  function frame(at, theme = palette.value) {
+    const p = palettes[theme];
+    const index = Math.min(chapters.length-1,Math.floor(at/3));
+    const shot = chapters[index];
+    const previous = chapters[Math.max(0,index-1)];
+    const blend = ease((at-index*3)/0.7);
+    const x = previous.x+(shot.x-previous.x)*blend;
+    const y = previous.y+(shot.y-previous.y)*blend;
+    ctx.fillStyle=p.ground;
+    ctx.fillRect(0,0,1600,900);
+    ctx.fillStyle=p.trail;
+    for (let row=0;row<18;row++) {
+      for (let col=0;col<31;col++) ctx.fillRect(92+col*47,50+row*47,2,2);
+    }
+    ctx.fillStyle=p.paper;
+    ctx.fillRect(95,138,1410,604);
+    ctx.strokeStyle=p.ink;
+    ctx.lineWidth=1;
+    ctx.strokeRect(122,165,1356,550);
+    label("FIELD NOTES  /  SEED PACKET",165,235,25,p.ink,"700");
+    label(shot.title,165,410,67,p.ink);
+    label(shot.copy,165,481,27,p.ink,"500");
+    label("0"+(index+1)+" / 03",165,635,29,p.ink,"700");
+    ctx.strokeStyle=p.trail;
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(835,624);
+    ctx.lineTo(1400,624);
+    ctx.stroke();
+    ctx.lineCap="round";
+    if (index>0) {
+      const root = ease((at-3)/0.8);
+      ctx.strokeStyle=p.ink;
+      ctx.lineWidth=9;
+      ctx.beginPath();
+      ctx.moveTo(x,y);
+      ctx.quadraticCurveTo(x+55*root,y+45*root,x+12*root,y+93*root);
+      ctx.stroke();
+    }
+    if (index===2) {
+      const shoot = ease((at-6)/1.15);
+      ctx.strokeStyle=p.ink;
+      ctx.lineWidth=12;
+      ctx.beginPath();
+      ctx.moveTo(x,y);
+      ctx.quadraticCurveTo(x-85*shoot,y-125*shoot,x+18*shoot,y-240*shoot);
+      ctx.stroke();
+      for (const slant of [-1,1]) {
+        ctx.fillStyle=p.trail;
+        ctx.beginPath();
+        ctx.ellipse(x+slant*58*shoot,y-180*shoot,70*shoot,26*shoot,slant*-.45,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle=p.accent;
+    ctx.beginPath();
+    ctx.ellipse(x,y,68,36,-0.42,0,Math.PI*2);
+    ctx.fill();
+    ctx.strokeStyle=p.ink;
+    ctx.lineWidth=4;
+    ctx.stroke();
+    ctx.fillStyle=p.accent;
+    ctx.fillRect(95,791,1410*clamp(at/9),5);
+    label("PROCEDURAL MOTION CLIPS",95,848,22,p.paper,"700");
+  }
+  function seekTo(value) {
+    seconds = value;
+    seek.value = String(value);
+    time.value = value.toFixed(2)+" s";
+    frame(value);
+  }
+  function pause() {
+    playing=false;
+    cancelAnimationFrame(requestedFrame);
+    play.textContent="Play";
+  }
+  play.addEventListener("click",()=>{
+    if (playing) return pause();
+    if (seconds>=9) seekTo(0);
+    const start=performance.now()-seconds*1000;
+    playing=true;
+    play.textContent="Pause";
+    function advance(now) {
+      seekTo(Math.min(9,(now-start)/1000));
+      if (seconds===9) return pause();
+      requestedFrame=requestAnimationFrame(advance);
+    }
+    requestedFrame=requestAnimationFrame(advance);
+  });
+  seek.addEventListener("input",()=>{pause();seekTo(Number(seek.value));});
+  palette.addEventListener("change",()=>frame(seconds));
+  document.querySelector("#save").addEventListener("click",()=>{
+    const a=document.createElement("a");
+    a.download="seed-packet-"+seconds.toFixed(2)+".png";
+    a.href=canvas.toDataURL("image/png");
+    a.click();
+  });
+  window.renderClipFrame = seekTo;
+  frame(0);
+</script>
