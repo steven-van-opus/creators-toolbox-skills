@@ -1,0 +1,7 @@
+id,type,event_start,event_end,checked_date,scope,url_or_artifact,metric,unit,value,observation,limitation
+H1,page_history,2026-04-12,2026-04-16,2026-05-09,route cards,https://moorline.example/releases/ridge-card,change observed,state,present,Release note named printable card and Apr 16 archive showed it,First working archive capture may lag launch
+L1,backlink,,2026-04-24,2026-05-09,ridge card,https://traildesk.example/ridge-planning,links to exact card,count,1,Archived link names elevation strip,Present by Apr 24 and first publication date unknown
+L2,backlink,,2026-05-02,2026-05-09,site homepage,https://campjunction.example/field-notes,links to homepage,count,1,Source names the card but links home,No link to the card itself observed
+S1,search_snapshot,2026-04-10,2026-05-08,2026-05-09,UK results for two neutral queries,fixture:uk-two-query-results,queries with a route card,count,1,April sample had zero and May sample had one,Result sample only
+D1,demand,2026-04-01,2026-05-31,2026-06-01,UK Web Search fixture terms,fixture:shared-google-trends-view,relative interest,index direction,rose,Both comparable subjects rose in a single Trends view,Search interest is a demand signal
+A1,ai_answer,2026-05-09,2026-05-09,2026-05-09,one surface and six usable answers,fixture:ai-answer-log,product mentions,answers,1 of 6,One answer cited Trail Desk and no answers cited Moorline directly,No archived pre-launch sample

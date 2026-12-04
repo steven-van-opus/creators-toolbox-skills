@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Relay | A cinematic UI reveal</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #0a181d; color: #f4f3e6; font: 16px/1.4 system-ui, sans-serif; }
+.stage { --key: 0; --haze: 0; position: relative; isolation: isolate; overflow: hidden; container-type: inline-size; aspect-ratio: 16/9; min-height: 270px; }
+.set, .stage-light { position: absolute; inset: 0; pointer-events: none; }
+.set {
+  background: radial-gradient(ellipse at 46% 33%, #214446 0, #0c2027 52%, #08141a 83%);
+  opacity: calc(.45 + .55 * var(--haze));
+}
+.set::after {
+  content: ""; position: absolute; bottom: -32%; left: -30%; width: 160%; height: 88%;
+  background-image: linear-gradient(#809e941c 1px, transparent 1px), linear-gradient(90deg, #809e941c 1px, transparent 1px);
+  background-size: 7cqw 7cqw; transform: perspective(420px) rotateX(54deg);
+  mask-image: linear-gradient(transparent, #000 29%, transparent 82%);
+}
+.stage-light {
+  background: radial-gradient(ellipse 45% 32% at 27% 19%, #f4c27555, transparent), radial-gradient(ellipse 36% 40% at 72% 69%, #77bcab24, transparent);
+  opacity: var(--key);
+}
+.shot-label { position: absolute; top: 6%; left: 6%; display: grid; gap: 4px; color: #e7e5d3; }
+.shot-label strong { font-size: clamp(12px, 1.7cqw, 24px); }
+.shot-label span, .serial, .eyebrow { font: 700 clamp(9px, 1.05cqw, 17px)/1.35 ui-monospace, monospace; letter-spacing: .11em; text-transform: uppercase; }
+.shot-label span { color: #a2bcb6; }
+.camera { position: absolute; inset: 0; display: grid; place-items: center; perspective: 160cqw; }
+.panel {
+  width: 60%; padding: 2.6cqw; border-radius: 1.5cqw; border: 1px solid #809c8e; transform-origin: 40% 44%;
+  background: linear-gradient(134deg, #203237, #101e23 75%);
+  box-shadow: 0 7cqw 7cqw -6cqw #010608, -1cqw -1cqw 8cqw -5cqw #ffdfa678;
+}
+.panel header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5cqw; gap: .6cqw; }
+.panel header h1 { margin: 0; font-size: clamp(12px, 2.35cqw, 34px); letter-spacing: -.035em; }
+.serial, .eyebrow { color: #a9c5ba; }
+.panel header span { text-align: right; }
+.panel-main { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.6cqw; align-items: center; }
+.readout > h2 { margin: .3cqw 0 .7cqw; font-size: clamp(22px, 5.3cqw, 88px); line-height: .98; letter-spacing: -.065em; }
+.readout > p { margin: 0; color: #d0dfd4; font-size: clamp(9px, 1.42cqw, 23px); }
+.status { display: inline-flex; align-items: center; gap: .7cqw; margin-top: 1.5cqw; padding: .5cqw .8cqw; border: 1px solid #9bd7b66f; border-radius: 100px; color: #b6f1d3; background: #a0f9c51b; font-weight: 700; font-size: clamp(9px, 1.35cqw, 22px); }
+.status::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: #b6f1d3; }
+.map { aspect-ratio: 4/3; width: 100%; border-radius: .7cqw; background: #14292d; }
+.panel footer { display: flex; justify-content: space-between; gap: 1cqw; padding-top: 1.2cqw; margin-top: 2.5cqw; border-top: 1px solid #5e7972; color: #adc6be; font-size: clamp(8px, 1.1cqw, 18px); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 5%; border-top: 1px solid #526d65; background: #10232a; }
+.controls button { padding: 8px 14px; border: 1px solid #a9c5ba; border-radius: 6px; background: #20383d; color: inherit; font: inherit; cursor: pointer; }
+.controls input { flex: 1 1 90px; accent-color: #b6f1d3; }
+.controls output { min-width: 6ch; color: #bfd4c9; font-variant-numeric: tabular-nums; }
+.controls :focus-visible { outline: 2px solid #f3c27e; outline-offset: 4px; }
+.controls[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="stage">
+    <div class="set"></div>
+    <div class="stage-light"></div>
+    <div class="shot-label"><strong>Harbour Relay</strong><span>Fictional dispatch interface</span></div>
+    <div class="camera">
+      <article class="panel" aria-label="Dock release">
+        <header><h1>Dispatch console</h1><span class="serial">South basin</span></header>
+        <div class="panel-main">
+          <div class="readout"><div class="eyebrow">Outbound berth</div><h2>Dock 04</h2><p>Ferry departure corridor</p><div class="status">Cleared</div></div>
+          <svg class="map" viewBox="0 0 240 180" aria-hidden="true">
+            <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" fill="none" stroke="#244347"/></pattern></defs>
+            <rect width="240" height="180" fill="url(#grid)"/>
+            <path d="M-4 125h54l38-32V19h25v86l-44 40H-4ZM166 180v-51l24-26h55v77Z" fill="#2f4c4b" stroke="#66877e" stroke-width="2"/>
+            <path d="M96 117c29-19 40-33 64-48l43-26" fill="none" stroke="#93dec2" stroke-width="3" stroke-dasharray="5 6"/>
+            <circle cx="96" cy="117" r="12" fill="#92d9bb" fill-opacity=".25" stroke="#92d9bb"/><circle cx="96" cy="117" r="4" fill="#d2ffec"/>
+            <path d="m199 41 15-7-9 15Z" fill="#d2ffec"/>
+          </svg>
+        </div>
+        <footer><span>Signal confirmed</span><span>18:42 harbour time</span></footer>
+      </article>
+    </div>
+  </div>
+  <div class="controls">
+    <button type="button" id="play">Play reveal</button>
+    <label for="seek">Time</label>
+    <input id="seek" type="range" min="0" max="6" step="0.01" value="0">
+    <output for="seek" id="time">0.00 s</output>
+  </div>
+</main>
+<script>
+const duration = 6;
+const stage = document.querySelector('.stage');
+const panel = document.querySelector('.panel');
+const play = document.querySelector('#play');
+const seek = document.querySelector('#seek');
+const time = document.querySelector('#time');
+const preferences = matchMedia('(prefers-reduced-motion: reduce)');
+const params = new URLSearchParams(location.search);
+let current = 0;
+let animation = null;
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+function ramp(second, start, end) {
+  const portion = clamp((second - start) / (end - start), 0, 1);
+  return portion * portion * (3 - 2 * portion);
+}
+function draw(second) {
+  current = clamp(second, 0, duration);
+  const drift = ramp(current, 0, 4.1);
+  const lighting = ramp(current, .8, 2.8);
+  stage.style.setProperty('--key', lighting);
+  stage.style.setProperty('--haze', ramp(current, .2, 3.4));
+  panel.style.transform = `rotateX(${16 * (1 - drift)}deg) rotateY(${-22 * (1 - drift)}deg) scale(${.91 + .09 * drift})`;
+  panel.style.filter = `brightness(${.68 + .32 * lighting})`;
+  seek.value = current;
+  time.value = `${current.toFixed(2)} s`;
+}
+function stop() {
+  if (animation !== null) cancelAnimationFrame(animation);
+  animation = null;
+  play.textContent = 'Play reveal';
+}
+play.addEventListener('click', () => {
+  if (animation !== null) {
+    stop();
+    return;
+  }
+  let start;
+  const from = current >= duration ? 0 : current;
+  play.textContent = 'Pause reveal';
+  function step(now) {
+    start ??= now;
+    draw(from + (now - start) / 1000);
+    if (current >= duration) stop();
+    else animation = requestAnimationFrame(step);
+  }
+  animation = requestAnimationFrame(step);
+});
+seek.addEventListener('input', () => {
+  stop();
+  draw(Number(seek.value));
+});
+preferences.addEventListener('change', () => {
+  if (preferences.matches) {
+    stop();
+    draw(duration);
+  }
+});
+const fixed = Number(params.get('t'));
+const initial = params.has('t') && Number.isFinite(fixed) ? fixed : preferences.matches ? duration : 0;
+document.querySelector('.controls').hidden = params.get('clean') === '1';
+draw(initial);
+</script>
+</body>
+</html>

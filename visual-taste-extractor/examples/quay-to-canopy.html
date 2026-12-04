@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quay to Canopy | A design transfer study</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #e8e5da; color: #231d18; font: 16px/1.45 system-ui, sans-serif; }
+main { max-width: 1600px; margin: auto; padding: 60px clamp(24px, 5vw, 80px); }
+header { display: flex; flex-wrap: wrap; align-items: end; gap: 24px; justify-content: space-between; margin: 0 0 38px; }
+.tag, .specimen-label, .kicker, .detail strong { text-transform: uppercase; font-size: 12px; font-weight: 750; letter-spacing: .14em; }
+h1 { font: 500 clamp(42px, 6vw, 90px)/.97 Georgia, serif; letter-spacing: -.065em; margin: 14px 0 0; }
+.controls { display: flex; gap: 8px; }
+button { font: inherit; color: inherit; background: #f8f5ec; border: 1px solid #a39b89; padding: 10px 15px; border-radius: 100px; cursor: pointer; }
+button[aria-pressed="true"] { background: #231d18; color: #fff; border-color: #231d18; }
+button:focus-visible { outline: 3px solid #9d321d; outline-offset: 3px; }
+.board { display: grid; gap: 26px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.specimen { container-type: inline-size; min-width: 0; }
+.specimen-label { margin: 0 0 10px; }
+.page { min-height: 456px; background: #f9f5e9; padding: clamp(18px, 5cqw, 37px); border: 1px solid #a29c8b; }
+.identity { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; border-bottom: 1px solid #665e4e; padding-bottom: 12px; }
+.identity b { font-family: Georgia, serif; font-size: clamp(19px, 4.3cqw, 27px); }
+.identity span { font-size: 12px; color: #504737; }
+.feature { display: grid; grid-template-columns: 1.13fr 1fr; gap: 20px; align-items: center; margin: 26px 0; }
+.feature h2 { margin: 12px 0 0; font: 500 clamp(33px, 8cqw, 58px)/.97 Georgia, serif; letter-spacing: -.065em; overflow-wrap: anywhere; }
+.art { min-height: 231px; background: #b8dce3; display: grid; place-items: center; overflow: hidden; }
+.art svg { display: block; width: 100%; height: 100%; max-height: 242px; }
+.canopy .art { background: #eabf73; }
+.detail { margin: 0; padding-top: 14px; border-top: 1px solid #665e4e; font-size: 14px; display: grid; gap: 4px; }
+.note { border-top: 1px solid #a29c8b; padding-top: 20px; margin: 28px 0 0; max-width: 66ch; }
+.narrow .specimen { width: min(100%, 365px); justify-self: center; }
+@container (max-width: 405px) {
+  .feature { grid-template-columns: 1fr; gap: 18px; }
+  .art { min-height: 155px; }
+  .art svg { max-height: 160px; }
+}
+@media (max-width: 760px) { .board { grid-template-columns: 1fr; } main { padding-block: 30px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="tag">Visual reference study</div><h1>Quay to Canopy</h1></div>
+    <div class="controls" aria-label="Specimen conditions">
+      <button type="button" id="width" aria-pressed="false">Narrow</button>
+      <button type="button" id="copy" aria-pressed="false">Long title</button>
+    </div>
+  </header>
+  <div class="board" id="board">
+    <section class="specimen" aria-labelledby="source-label">
+      <p class="specimen-label" id="source-label">Fictional reference</p>
+      <article class="page">
+        <div class="identity"><b>North Quay</b><span>Harbour notes</span></div>
+        <div class="feature">
+          <div><div class="kicker">Low tide</div><h2>A better hour to cross</h2></div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 245 245" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="176" cy="66" r="28" fill="#f3de97"/>
+              <path d="M0 178c51-14 60-60 123-57 54 2 58 31 122 15v109H0Z" fill="#5d919e"/>
+              <path d="M0 196c76 2 102-39 152-33 36 4 52 17 93 13M0 216c76 2 102-32 152-26 36 4 52 17 93 13" stroke="#d8ebea" fill="none" stroke-width="2"/>
+              <path d="M21 181 107 67l27 0-2 114Z" fill="#293b3c"/><path d="M17 181h144" stroke="#243536" stroke-width="6"/>
+            </svg>
+          </div>
+        </div>
+        <p class="detail"><strong>Field note</strong><span>Meet by the west marker at 07:40.</span></p>
+      </article>
+    </section>
+    <section class="specimen canopy" aria-labelledby="target-label">
+      <p class="specimen-label" id="target-label">Original transfer</p>
+      <article class="page">
+        <div class="identity"><b>Canopy Repairs</b><span>Workshop circular</span></div>
+        <div class="feature">
+          <div><div class="kicker">Open bench</div><h2 id="title">Give your gear another season</h2></div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 245 245" xmlns="http://www.w3.org/2000/svg">
+              <path d="M68 71 181 49l31 117-112 27Z" fill="#715029"/>
+              <path d="M44 93 162 59l35 112-121 33Z" fill="#8e3c22"/>
+              <path d="M57 100 155 73l28 91-100 27Z" fill="none" stroke="#fae5b4" stroke-width="2" stroke-dasharray="5 5"/>
+              <path d="M89 131c35 37 23-69 62-19 13 18 17 9 27-6" fill="none" stroke="#fae5b4" stroke-width="4" stroke-linecap="round"/>
+              <path d="m144 129 64-50" stroke="#39271e" stroke-width="3" stroke-linecap="round"/><circle cx="204" cy="82" r="2" fill="#eabf73"/>
+            </svg>
+          </div>
+        </div>
+        <p class="detail"><strong>Bring one item</strong><span>Drop by with a torn pack or a loose strap.</span></p>
+      </article>
+    </section>
+  </div>
+  <p class="note">Both pages give the headline first reading priority, keep the accent in one visual field, and put practical details below a rule.</p>
+</main>
+<script>
+const board = document.querySelector('#board');
+const sizeButton = document.querySelector('#width');
+const copyButton = document.querySelector('#copy');
+const title = document.querySelector('#title');
+sizeButton.addEventListener('click', () => {
+  const narrow = board.classList.toggle('narrow');
+  sizeButton.setAttribute('aria-pressed', String(narrow));
+});
+copyButton.addEventListener('click', () => {
+  const isLong = copyButton.getAttribute('aria-pressed') === 'false';
+  copyButton.setAttribute('aria-pressed', String(isLong));
+  title.textContent = isLong ? 'Give your well-worn trail gear another season' : 'Give your gear another season';
+});
+</script>
+</body>
+</html>
